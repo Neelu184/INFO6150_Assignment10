@@ -8,7 +8,7 @@ const swaggerSpec = require("./config/swagger");
 const cors = require("cors");
 const companyRoutes = require("./routes/companyRoutes");
 const { getAllUsers } = require("./controllers/userController");
-
+const jobRoutes = require("./routes/jobRoutes");
 const app = express();
 app.use(cors({
   origin: "http://localhost:5173",
@@ -32,6 +32,7 @@ app.get("/", (req, res) => {
 app.use("/user", userRoutes);
 app.use("/company", companyRoutes);
 app.get("/users", getAllUsers);
+app.use("/jobs", jobRoutes);
 
 const PORT = process.env.PORT || 3000;
 
