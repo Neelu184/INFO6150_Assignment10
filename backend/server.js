@@ -7,6 +7,7 @@ const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
 const cors = require("cors");
 const companyRoutes = require("./routes/companyRoutes");
+const { getAllUsers } = require("./controllers/userController");
 
 const app = express();
 app.use(cors({
@@ -30,6 +31,7 @@ app.get("/", (req, res) => {
 // User routes
 app.use("/user", userRoutes);
 app.use("/company", companyRoutes);
+app.get("/users", getAllUsers);
 
 const PORT = process.env.PORT || 3000;
 

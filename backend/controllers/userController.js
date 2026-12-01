@@ -134,7 +134,7 @@ const deleteUser = async (req, res) => {
 // GET /user/getAll
 const getAllUsers = async (req, res) => {
   try {
-    const users = await User.find().select("fullName email imagePath");
+    const users = await User.find().select("-password");
 
     return res.status(200).json({
       users,
@@ -229,6 +229,7 @@ const loginUser = async (req, res) => {
       user: {
         fullName: user.fullName,
         email: user.email,
+        type: user.type,
       },
     });
   } catch (error) {
