@@ -5,7 +5,7 @@ const User = require("../models/User");
 // POST /user/create
 const createUser = async (req, res) => {
   try {
-    const { fullName, email, password } = req.body;
+    const { fullName, email, password, type } = req.body;
 
     const existingUser = await User.findOne({ email });
 
@@ -19,6 +19,7 @@ const createUser = async (req, res) => {
       fullName,
       email,
       password,
+      type 
     });
 
     await user.save();

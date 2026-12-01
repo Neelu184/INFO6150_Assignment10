@@ -1,8 +1,8 @@
 const validateUser = (req, res, next) => {
-  const { fullName, email, password } = req.body;
+  const { fullName, email, password, type } = req.body;
 
   // Check required fields
-  if (!fullName || !email || !password) {
+  if (!fullName || !email || !password || !type) {
     return res.status(400).json({
       error: "All fields are required.",
     });
@@ -32,19 +32,13 @@ const validateUser = (req, res, next) => {
         "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number, and one special character.",
     });
   }
-const { fullName, email, password, type } = req.body;
 
-if (!fullName || !email || !password || !type) {
-  return res.status(400).json({ error: "All fields are required." });
-}
+  if (!["admin", "employee"].includes(type)) {
+    return res.status(400).json({
+      error: "Type must be either 'admin' or 'employee'.",
+    });
+  }
 
-// ...existing checks...
-
-if (!["admin", "employee"].includes(type)) {
-  return res.status(400).json({
-    error: "Type must be either 'admin' or 'employee'.",
-  });
-}
   next();
 };
 

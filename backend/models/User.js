@@ -29,16 +29,15 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+
+    type: {
+      type: String,
+      required: true,
+      enum: ["admin", "employee"],
+    },
   },
   { timestamps: true }
 );
-
-
-type: {
-  type: String,
-  required: true,
-  enum: ["admin", "employee"],
-},
 
 // Hash password before saving
 userSchema.pre("save", async function () {
