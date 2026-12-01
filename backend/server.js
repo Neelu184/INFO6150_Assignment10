@@ -32,7 +32,7 @@ app.get("/", (req, res) => {
 app.use("/user", userRoutes);
 app.use("/company", companyRoutes);
 app.get("/users", getAllUsers);
-app.use("/jobs", jobRoutes);
+app.use("/", jobRoutes);
 
 const PORT = process.env.PORT || 3000;
 
