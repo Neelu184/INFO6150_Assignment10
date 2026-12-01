@@ -1,15 +1,17 @@
 
 import { NavLink, Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useSelector, useDispatch } from "react-redux";
+import { logout } from "../store/authSlice";
 
 function Navbar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const user = useSelector((state) => state.auth.user);
+const dispatch = useDispatch();
+const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
+const handleLogout = () => {
+  dispatch(logout());
+  navigate("/login");
+};
 
   const navLinks = [
     { to: "/", label: "Home", end: true },

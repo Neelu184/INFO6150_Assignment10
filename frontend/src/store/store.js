@@ -1,0 +1,18 @@
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer from "./authSlice";
+
+export const store = configureStore({
+  reducer: {
+    auth: authReducer,
+  },
+});
+
+// Keep the session across page refreshes
+store.subscribe(() => {
+  const { user } = store.getState().auth;
+  if (user) {
+    sessionStorage.setItem("user", JSON.stringify(user));
+  } else {
+    sessionStorage.removeItem("user");
+  }
+});

@@ -1,31 +1,30 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useDispatch, useSelector } from "react-redux";
+import { loginUser } from "../store/authSlice";
 
 function Login() {
-  const { login } = useAuth();
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+  const loading = useSelector((state) => state.auth.loading);
 
-  const [email, setEmail] = useState("");
+   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (event) => {
+   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
-    setLoading(true);
 
-    try {
-      await login(email, password);
+     try {
+      await dispatch(loginUser({ email, password })).unwrap();
       navigate("/");
-    } catch (err) {
-      setError(err.response?.data?.error || "Login failed. Check your credentials.");
-    } finally {
-      setLoading(false);
+    } catch (message) {
+      setError(message);
     }
   };
+
 
   return (
     <main className="login-page">
