@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:3000/user/delete
+method: DELETE
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"neelu.unique.test2@example.com\"\r
+
+    }"
+order: 3000

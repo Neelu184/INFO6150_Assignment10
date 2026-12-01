@@ -1,0 +1,136 @@
+﻿{
+    "info":  {
+                 "name":  "Assignment 8 - User Management API",
+                 "description":  "Postman collection for testing all five User Management API endpoints.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:3000"
+                     },
+                     {
+                         "key":  "email",
+                         "value":  "neelu.unique.test2@example.com"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "Create User",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"fullName\": \"Neelu Ambati\",\n  \"email\": \"{{email}}\",\n  \"password\": \"Neelu@123\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  "{{baseUrl}}/user/create"
+                                 }
+                 },
+                 {
+                     "name":  "Update User",
+                     "request":  {
+                                     "method":  "PUT",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"email\": \"{{email}}\",\n  \"fullName\": \"Neelu Ambati Updated\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  "{{baseUrl}}/user/edit"
+                                 }
+                 },
+                 {
+                     "name":  "Delete User",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"email\": \"{{email}}\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  "{{baseUrl}}/user/delete"
+                                 }
+                 },
+                 {
+                     "name":  "Get All Users",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/user/getAll"
+                                 }
+                 },
+                 {
+                     "name":  "Upload Image",
+                     "request":  {
+                                     "method":  "POST",
+                                     "body":  {
+                                                  "mode":  "formdata",
+                                                  "formdata":  [
+                                                                   {
+                                                                       "key":  "email",
+                                                                       "value":  "{{email}}",
+                                                                       "type":  "text"
+                                                                   },
+                                                                   {
+                                                                       "key":  "image",
+                                                                       "type":  "file",
+                                                                       "src":  ""
+                                                                   }
+                                                               ]
+                                              },
+                                     "url":  "{{baseUrl}}/user/uploadImage"
+                                 }
+                 },
+                 {
+                     "name":  "Login User",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"email\": \"{{email}}\",\n  \"password\": \"Neelu@123\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  "{{baseUrl}}/user/login"
+                                 }
+                 }
+             ]
+}

@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:3000/user/create
+method: POST
+body:
+  type: json
+  content: '{"fullName":"Neelu Ambati","email":"neelu.unique.test2@example.com","password":"Neelu@123"}'
+order: 1000
