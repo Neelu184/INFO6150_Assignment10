@@ -1,31 +1,17 @@
 
-import { useEffect, useState } from "react";
-import api from "../services/api";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchCompanies } from "../store/companiesSlice";
 
 function Companies() {
-  const [companies, setCompanies] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const dispatch = useDispatch();
+  const { list: companies, loading, error } = useSelector(
+    (state) => state.companies
+  );
 
   useEffect(() => {
-    const fetchCompanies = async () => {
-      try {
-        const response = await api.get("/company/getAll");
-        setCompanies(response.data.companies || []);
-      } catch (err) {
-        console.error("Company API Error:", err);
-        setError(
-          err.response?.data?.error ||
-            err.message ||
-            "We couldn't load the companies. Please try again."
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCompanies();
-  }, []);
+    dispatch(fetchCompanies());
+  }, [dispatch]);
 
   if (loading) {
     return (
