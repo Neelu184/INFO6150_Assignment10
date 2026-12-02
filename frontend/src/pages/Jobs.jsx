@@ -1,18 +1,22 @@
-
-import { useState } from "react";
-import jobPosts from "../data/jobPosts";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchJobs } from "../store/jobsSlice";
 
 function Jobs() {
+  const dispatch = useDispatch();
+  const { list: jobs, loading, error } = useSelector((state) => state.jobs);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredJobs = jobPosts.filter((job) => {
+  useEffect(() => {
+    dispatch(fetchJobs());
+  }, [dispatch]);
+
+  const filteredJobs = jobs.filter((job) => {
     const searchText = searchTerm.toLowerCase();
 
     return (
-      job.title.toLowerCase().includes(searchText) ||
-      job.requiredSkills.some((skill) =>
-        skill.toLowerCase().includes(searchText)
-      )
+      job.jobTitle.toLowerCase().includes(searchText) ||
+      job.companyName.toLowerCase().includes(searchText)
     );
   });
 
@@ -40,7 +44,7 @@ function Jobs() {
         <div>
           <p className="section-eyebrow">FIND YOUR FIT</p>
           <h2>Explore open roles</h2>
-          <p>Search by job title or a skill you want to use.</p>
+          <p>Search by job title or company name.</p>
         </div>
 
         <div className="jobs-search-wrap">
@@ -48,10 +52,10 @@ function Jobs() {
           <input
             type="text"
             className="jobs-search"
-            placeholder="Search jobs or skills..."
+            placeholder="Search jobs or companies..."
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
-            aria-label="Search jobs by title or skill"
+            aria-label="Search jobs by title or company"
           />
           {searchTerm && (
             <button
@@ -66,70 +70,65 @@ function Jobs() {
         </div>
       </section>
 
-      <div className="jobs-results">
-        <span>
-          Showing <strong>{filteredJobs.length}</strong> of{" "}
-          <strong>{jobPosts.length}</strong> opportunities
-        </span>
-      </div>
+      {error && <p className="error-message">{error}</p>}
 
-      {filteredJobs.length > 0 ? (
-        <section className="jobs-grid">
-          {filteredJobs.map((job) => (
-            <article className="job-card" key={job.id}>
-              <div className="job-card-top">
-                <span className="job-category">OPEN POSITION</span>
-                <span className="job-id">
-                  #{String(job.id).padStart(2, "0")}
-                </span>
-              </div>
-
-              <h2>{job.title}</h2>
-              <p className="job-description">{job.description}</p>
-
-              <div className="job-details">
-                <h3>Skills you'll use</h3>
-                <div className="skills-list">
-                  {job.requiredSkills.map((skill) => (
-                    <span className="skill-tag" key={skill}>
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="job-card-footer">
-                <div>
-                  <span className="job-salary-label">Salary range</span>
-                  <strong>{job.salary}</strong>
-                </div>
-                <span className="job-updated">{job.lastUpdated}</span>
-              </div>
-
-              <a
-                href={job.applyLink}
-                className="primary-button job-apply-button"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View opportunity <span>↗</span>
-              </a>
-            </article>
-          ))}
-        </section>
-      ) : (
-        <div className="jobs-empty">
-          <div className="jobs-empty-icon">⌕</div>
-          <h2>No matching opportunities</h2>
-          <p>Try a different job title or skill to find what you're looking for.</p>
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => setSearchTerm("")}
-          >
-            Clear search
-          </button>
+      {loading ? (
+        <div className="jobs-results">
+          <span>Loading jobs...</span>
         </div>
+      ) : (
+        <>
+          <div className="jobs-results">
+            <span>
+              Showing <strong>{filteredJobs.length}</strong> of{" "}
+              <strong>{jobs.length}</strong> opportunities
+            </span>
+          </div>
+
+          {filteredJobs.length > 0 ? (
+            <section className="jobs-grid">
+              {filteredJobs.map((job) => (
+                <article className="job-card" key={job._id}>
+                  <div className="job-card-top">
+                    <span className="job-category">{job.companyName}</span>
+                    <span className="job-id">
+                      {new Date(job.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+
+                  <h2>{job.jobTitle}</h2>
+                  <p className="job-description">{job.description}</p>
+
+                  <div className="job-card-footer">
+                    <div>
+                      <span className="job-salary-label">Salary</span>
+                      <strong>${Number(job.salary).toLocaleString()}</strong>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </section>
+          ) : (
+            <div className="jobs-empty">
+              <div className="jobs-empty-icon">⌕</div>
+              <h2>No matching opportunities</h2>
+              <p>
+                {jobs.length === 0
+                  ? "No jobs have been posted yet. Check back soon."
+                  : "Try a different job title or company to find what you're looking for."}
+              </p>
+              {searchTerm && (
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => setSearchTerm("")}
+                >
+                  Clear search
+                </button>
+              )}
+            </div>
+          )}
+        </>
       )}
     </main>
   );

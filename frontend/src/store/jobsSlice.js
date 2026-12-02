@@ -1,6 +1,19 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from "../services/api";
-import jobsReducer from "./jobsSlice";
+
+export const fetchJobs = createAsyncThunk(
+  "jobs/fetchJobs",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.get("/jobs");
+      return response.data.jobs;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.error || "Unable to load jobs."
+      );
+    }
+  }
+);
 
 export const createJob = createAsyncThunk(
   "jobs/createJob",
@@ -27,6 +40,20 @@ const jobsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      // fetch jobs
+      .addCase(fetchJobs.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchJobs.fulfilled, (state, action) => {
+        state.loading = false;
+        state.list = action.payload;
+      })
+      .addCase(fetchJobs.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      // create job
       .addCase(createJob.pending, (state) => {
         state.creating = true;
       })
