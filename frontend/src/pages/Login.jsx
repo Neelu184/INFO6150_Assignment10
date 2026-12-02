@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../store/authSlice";
-import { useNavigate, Navigate } from "react-router-dom"; // added Navigate
+import { useNavigate, Navigate } from "react-router-dom"; 
 import { getHomePath } from "../utils/roles";
 
 function Login() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const loading = useSelector((state) => state.auth.loading);
-  const currentUser = useSelector((state) => state.auth.user); // added
+  const currentUser = useSelector((state) => state.auth.user); 
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
