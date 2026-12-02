@@ -1824,3 +1824,194 @@
     min-height: 260px;
   }
 }
+
+
+
+/* =========================
+   ADMIN PAGES
+========================= */
+
+.admin-page {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.admin-header h1,
+.addjob-intro h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 4vw, 43px);
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+}
+
+.admin-header p:not(.section-eyebrow),
+.addjob-intro p:not(.section-eyebrow) {
+  max-width: 520px;
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.admin-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: white;
+  color: var(--color-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.admin-count strong {
+  color: var(--color-text);
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+}
+
+/* ----- Users table ----- */
+
+.table-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: white;
+  box-shadow: var(--shadow-soft);
+}
+
+.table-loading {
+  display: flex;
+  justify-content: center;
+  padding: 70px 0;
+}
+
+.table-empty {
+  padding: 56px 20px;
+  color: var(--color-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.user-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-soft-orange);
+  color: var(--color-accent-dark);
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.user-name {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.user-email {
+  color: var(--color-muted);
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.type-badge.admin {
+  background: var(--color-soft-orange);
+  color: var(--color-accent-dark);
+}
+
+.type-badge.employee {
+  background: #f1efe9;
+  color: #5f5e57;
+}
+
+/* ----- Add job ----- */
+
+.addjob-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.addjob-note {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--color-soft-orange);
+  color: #5a4636;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 35px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: white;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .addjob-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-card {
+    padding: 24px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

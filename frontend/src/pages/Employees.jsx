@@ -1,18 +1,13 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  Container,
-  Typography,
-  Paper,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
-  Chip,
   Alert,
-  Box,
   CircularProgress,
 } from "@mui/material";
 import { fetchUsers } from "../store/usersSlice";
@@ -26,54 +21,70 @@ function Employees() {
   }, [dispatch]);
 
   return (
-    <Container maxWidth="md" sx={{ py: 4 }}>
-      <Typography variant="h4" gutterBottom>
-        Employees
-      </Typography>
+    <main className="content-page admin-page">
+      <header className="admin-header">
+        <div>
+          <p className="section-eyebrow">Admin</p>
+          <h1>Employees</h1>
+          <p>Everyone with an account on CareerConnect, and the role they have.</p>
+        </div>
 
-      {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+        {!loading && !error && (
+          <div className="admin-count">
+            <strong>{list.length}</strong>
+            {list.length === 1 ? "user" : "users"}
+          </div>
+        )}
+      </header>
 
-      {loading ? (
-        <Box sx={{ display: "flex", justifyContent: "center", py: 6 }}>
-  <CircularProgress />
-</Box>
-      ) : (
-        <TableContainer component={Paper}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell><strong>Name</strong></TableCell>
-                <TableCell><strong>Email</strong></TableCell>
-                <TableCell><strong>Type</strong></TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {list.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={3} align="center">
-                    No users found.
-                  </TableCell>
-                </TableRow>
-              ) : (
-                list.map((u) => (
-                  <TableRow key={u._id}>
-                    <TableCell>{u.fullName}</TableCell>
-                    <TableCell>{u.email}</TableCell>
-                    <TableCell>
-                      <Chip
-                        label={u.type}
-                        size="small"
-                        color={u.type === "admin" ? "primary" : "default"}
-                      />
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
+      {error && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
       )}
-    </Container>
+
+      {!error && (
+        <div className="table-card">
+          {loading ? (
+            <div className="table-loading">
+              <CircularProgress />
+            </div>
+          ) : list.length === 0 ? (
+            <div className="table-empty">No users yet.</div>
+          ) : (
+            <TableContainer>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Name</TableCell>
+                    <TableCell>Email</TableCell>
+                    <TableCell>Type</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {list.map((u) => (
+                    <TableRow key={u._id} hover>
+                      <TableCell>
+                        <div className="user-cell">
+                          <span className="user-avatar">
+                            {u.fullName?.trim().charAt(0).toUpperCase() || "?"}
+                          </span>
+                          <span className="user-name">{u.fullName}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="user-email">{u.email}</TableCell>
+                      <TableCell>
+                        <span className={`type-badge ${u.type}`}>{u.type}</span>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          )}
+        </div>
+      )}
+    </main>
   );
 }
 

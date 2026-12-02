@@ -1,15 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  Container,
-  Paper,
-  Typography,
-  TextField,
-  Button,
-  Alert,
-  Stack,
-  CircularProgress,
-} from "@mui/material";
+import { TextField, Button, Alert, CircularProgress } from "@mui/material";
 import { createJob } from "../store/jobsSlice";
 
 const emptyForm = {
@@ -31,23 +22,28 @@ function AddJob() {
     setForm({ ...form, [event.target.name]: event.target.value });
   };
 
+  const handleClear = () => {
+    setForm(emptyForm);
+    setError("");
+    setSuccess("");
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
     setSuccess("");
 
-    // Client-side validation
     if (
       !form.companyName.trim() ||
       !form.jobTitle.trim() ||
       !form.description.trim() ||
       form.salary === ""
     ) {
-      setError("All fields are required.");
+      setError("Fill in every field to add the job.");
       return;
     }
     if (Number.isNaN(Number(form.salary)) || Number(form.salary) < 0) {
-      setError("Salary must be a valid positive number.");
+      setError("Salary must be a number that's zero or higher.");
       return;
     }
 
@@ -61,7 +57,7 @@ function AddJob() {
         })
       ).unwrap();
 
-      setSuccess("Job created successfully.");
+      setSuccess("Job added. Employees can see it on the Jobs page now.");
       setForm(emptyForm);
     } catch (message) {
       setError(message);
@@ -69,19 +65,28 @@ function AddJob() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ py: 4 }}>
-      <Paper sx={{ p: 4 }}>
-        <Typography variant="h4" gutterBottom>
-          Add Job
-        </Typography>
+    <main className="content-page admin-page">
+      <div className="addjob-layout">
+        <aside className="addjob-intro">
+          <p className="section-eyebrow">Admin</p>
+          <h1>Add a job</h1>
+          <p>
+            Share an open role with your team. Once it's added, it shows up
+            right away for every employee.
+          </p>
+          <div className="addjob-note">
+            A clear title and a short description of the day-to-day work help
+            people decide faster.
+          </div>
+        </aside>
 
-        {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-        {success && <Alert severity="success" sx={{ mb: 2 }}>{success}</Alert>}
+        <form className="form-card" onSubmit={handleSubmit}>
+          {error && <Alert severity="error">{error}</Alert>}
+          {success && <Alert severity="success">{success}</Alert>}
 
-        <form onSubmit={handleSubmit}>
-          <Stack spacing={2}>
+          <div className="form-row">
             <TextField
-              label="Company Name"
+              label="Company name"
               name="companyName"
               value={form.companyName}
               onChange={handleChange}
@@ -89,46 +94,74 @@ function AddJob() {
               fullWidth
             />
             <TextField
-              label="Job Title"
+              label="Job title"
               name="jobTitle"
               value={form.jobTitle}
               onChange={handleChange}
               required
               fullWidth
             />
-            <TextField
-              label="Description"
-              name="description"
-              value={form.description}
-              onChange={handleChange}
-              required
-              fullWidth
-              multiline
-              rows={4}
-            />
-            <TextField
-              label="Salary"
-              name="salary"
-              type="number"
-              value={form.salary}
-              onChange={handleChange}
-              required
-              fullWidth
-              inputProps={{ min: 0 }}
-            />
+          </div>
+
+          <TextField
+            label="Description"
+            name="description"
+            value={form.description}
+            onChange={handleChange}
+            helperText="What the role involves and what you're looking for."
+            required
+            fullWidth
+            multiline
+            minRows={5}
+          />
+
+          <TextField
+            label="Salary (USD per year)"
+            name="salary"
+            type="number"
+            value={form.salary}
+            onChange={handleChange}
+            helperText="Numbers only, for example 90000."
+            required
+            fullWidth
+            inputProps={{ min: 0 }}
+          />
+
+          <div className="form-actions">
             <Button
               type="submit"
               variant="contained"
-              size="large"
               disabled={creating}
-              startIcon={creating ? <CircularProgress size={18} /> : null}
+              startIcon={
+                creating ? <CircularProgress size={16} color="inherit" /> : null
+              }
+              sx={{ flex: 1 }}
             >
-              {creating ? "Submitting..." : "Add Job"}
+              {creating ? "Adding..." : "Add job"}
             </Button>
-          </Stack>
+            <Button
+              type="button"
+              variant="outlined"
+              color="inherit"
+              onClick={handleClear}
+              disabled={creating}
+              sx={{
+                color: "text.primary",
+                borderColor: "#eae8e2",
+                backgroundColor: "#ffffff",
+                "&:hover": {
+                  borderColor: "primary.main",
+                  color: "primary.main",
+                  backgroundColor: "#ffffff",
+                },
+              }}
+            >
+              Clear
+            </Button>
+          </div>
         </form>
-      </Paper>
-    </Container>
+      </div>
+    </main>
   );
 }
 
