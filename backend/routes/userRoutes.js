@@ -31,6 +31,7 @@ const upload = require("../middleware/upload");
  *               - fullName
  *               - email
  *               - password
+ *               - type
  *             properties:
  *               fullName:
  *                 type: string
@@ -41,14 +42,10 @@ const upload = require("../middleware/upload");
  *               password:
  *                 type: string
  *                 example: Neelu@123
- *             type: string
- *             example:
- *               fullName: Neelu Ambati
- *               email: neelu@example.com 
- *              password: Neelu@123 
- *              type: admin
- * 
- * 
+ *               type:
+ *                 type: string
+ *                 enum: [admin, employee]
+ *                 example: employee
  *     responses:
  *       201:
  *         description: User created successfully.
