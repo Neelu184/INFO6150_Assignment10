@@ -24,7 +24,7 @@ connectDB();
 // Welcome route
 app.get("/", (req, res) => {
   res.status(200).json({
-    message: "Assignment 8 API is running!",
+    message: "Assignment 10 API is running!",
   });
 });
 
