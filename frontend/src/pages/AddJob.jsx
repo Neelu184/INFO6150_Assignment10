@@ -124,7 +124,7 @@ function AddJob() {
             helperText="Numbers only, for example 90000."
             required
             fullWidth
-            inputProps={{ min: 0 }}
+            slotProps={{ htmlInput: { min: 0 } }}
           />
 
           <div className="form-actions">
