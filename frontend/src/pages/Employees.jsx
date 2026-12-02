@@ -12,6 +12,8 @@ import {
   TableRow,
   Chip,
   Alert,
+  Box,
+  CircularProgress,
 } from "@mui/material";
 import { fetchUsers } from "../store/usersSlice";
 
@@ -32,7 +34,9 @@ function Employees() {
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
       {loading ? (
-        <Typography>Loading...</Typography>
+        <Box sx={{ display: "flex", justifyContent: "center", py: 6 }}>
+  <CircularProgress />
+</Box>
       ) : (
         <TableContainer component={Paper}>
           <Table>

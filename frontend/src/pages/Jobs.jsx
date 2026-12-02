@@ -1,15 +1,24 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchJobs } from "../store/jobsSlice";
+import { CircularProgress, Pagination, Box } from "@mui/material";
+
+const JOBS_PER_PAGE = 6;
 
 function Jobs() {
   const dispatch = useDispatch();
   const { list: jobs, loading, error } = useSelector((state) => state.jobs);
   const [searchTerm, setSearchTerm] = useState("");
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     dispatch(fetchJobs());
   }, [dispatch]);
+
+  const handleSearchChange = (value) => {
+    setSearchTerm(value);
+    setPage(1);
+  };
 
   const filteredJobs = jobs.filter((job) => {
     const searchText = searchTerm.toLowerCase();
@@ -19,6 +28,11 @@ function Jobs() {
       job.companyName.toLowerCase().includes(searchText)
     );
   });
+
+  // Pagination math goes AFTER filteredJobs is defined
+  const totalPages = Math.ceil(filteredJobs.length / JOBS_PER_PAGE);
+  const startIndex = (page - 1) * JOBS_PER_PAGE;
+  const visibleJobs = filteredJobs.slice(startIndex, startIndex + JOBS_PER_PAGE);
 
   return (
     <main className="content-page jobs-page">
@@ -54,14 +68,14 @@ function Jobs() {
             className="jobs-search"
             placeholder="Search jobs or companies..."
             value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            onChange={(event) => handleSearchChange(event.target.value)}
             aria-label="Search jobs by title or company"
           />
           {searchTerm && (
             <button
               type="button"
               className="jobs-clear-search"
-              onClick={() => setSearchTerm("")}
+              onClick={() => handleSearchChange("")}
               aria-label="Clear search"
             >
               ×
@@ -73,41 +87,57 @@ function Jobs() {
       {error && <p className="error-message">{error}</p>}
 
       {loading ? (
-        <div className="jobs-results">
-          <span>Loading jobs...</span>
-        </div>
+        <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
+          <CircularProgress />
+        </Box>
       ) : (
         <>
           <div className="jobs-results">
             <span>
-              Showing <strong>{filteredJobs.length}</strong> of{" "}
-              <strong>{jobs.length}</strong> opportunities
+              Showing <strong>{visibleJobs.length}</strong> of{" "}
+              <strong>{filteredJobs.length}</strong> opportunities
             </span>
           </div>
 
           {filteredJobs.length > 0 ? (
-            <section className="jobs-grid">
-              {filteredJobs.map((job) => (
-                <article className="job-card" key={job._id}>
-                  <div className="job-card-top">
-                    <span className="job-category">{job.companyName}</span>
-                    <span className="job-id">
-                      {new Date(job.createdAt).toLocaleDateString()}
-                    </span>
-                  </div>
-
-                  <h2>{job.jobTitle}</h2>
-                  <p className="job-description">{job.description}</p>
-
-                  <div className="job-card-footer">
-                    <div>
-                      <span className="job-salary-label">Salary</span>
-                      <strong>${Number(job.salary).toLocaleString()}</strong>
+            <>
+              <section className="jobs-grid">
+                {visibleJobs.map((job) => (
+                  <article className="job-card" key={job._id}>
+                    <div className="job-card-top">
+                      <span className="job-category">{job.companyName}</span>
+                      <span className="job-id">
+                        {new Date(job.createdAt).toLocaleDateString()}
+                      </span>
                     </div>
-                  </div>
-                </article>
-              ))}
-            </section>
+
+                    <h2>{job.jobTitle}</h2>
+                    <p className="job-description">{job.description}</p>
+
+                    <div className="job-card-footer">
+                      <div>
+                        <span className="job-salary-label">Salary</span>
+                        <strong>${Number(job.salary).toLocaleString()}</strong>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </section>
+
+              {totalPages > 1 && (
+                <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
+                  <Pagination
+                    count={totalPages}
+                    page={page}
+                    color="primary"
+                    onChange={(event, value) => {
+                      setPage(value);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  />
+                </Box>
+              )}
+            </>
           ) : (
             <div className="jobs-empty">
               <div className="jobs-empty-icon">⌕</div>
@@ -121,7 +151,7 @@ function Jobs() {
                 <button
                   type="button"
                   className="secondary-button"
-                  onClick={() => setSearchTerm("")}
+                  onClick={() => handleSearchChange("")}
                 >
                   Clear search
                 </button>
